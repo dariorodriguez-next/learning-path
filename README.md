@@ -1,2 +1,7 @@
 # learning-path
-Cursos y certificaciones que voy haciendo durante la Next Academy 2026: notas y lo aprendido
+
+Cursos y certificaciones que voy haciendo en la Next Academy 2026 y mis apuntes de cada uno
+
+## Airflow
+
+- [Apache Airflow 3 DAG Authoring](airflow/dag-authoring.md), certificación de Astronomer. Aprobada en diciembre de 2026 con un 61/75
