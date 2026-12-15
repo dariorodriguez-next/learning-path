@@ -1,6 +1,6 @@
 # AI Orchestration: Fundamentals
 
-Curso gratis de Astronomer Academy de 5 módulos y casi 3 horas, ya me apunté al examen que tengo hasta el 13 de enero y de momento llevo 3 de 5 módulos
+Curso gratis de Astronomer Academy de 5 módulos y casi 3 horas, ya me apunté al examen que tengo hasta el 13 de enero y de momento llevo 4 de 5 módulos
 
 [Ruta del curso](https://academy.astronomer.io/path/ai-orchestration-fundamentals)
 
@@ -41,3 +41,11 @@ El system prompt es lo fijo (etiquetas y reglas) y va en su fichero con una vers
 Lo que más me sirvió es el tipado. Sin `output_type` lo que devuelve parece JSON pero es un string, y con un modelo de Pydantic (`Literal` para las etiquetas, confidence entre 0 y 1) si no encaja la tarea falla al momento. Ojo que eso valida la forma y no que acierte, así que la confianza se sigue mirando antes de actuar
 
 Y los ajustes, temperatura a 0 para que el mismo email dé siempre lo mismo y un timeout por llamada más pequeño que el de la tarea. Hay dos retries, `output_retries` si la respuesta no valida y los de Airflow si se cae la llamada. Si nunca valida no subes retries, arreglas el prompt
+
+## Módulo 4. From LLM to Running Agents
+
+Aquí ya pasamos de `@task.llm` a `@task.agent`. Solo hace falta un agente si el modelo tiene que decidir qué buscar y el trabajo es un bucle (mirar, pensar, actuar y volver a mirar), si puedes sacar los datos antes sigues con una llamada normal que es más barato. El bucle entero va dentro de una tarea de Airflow y con `durable=True` si falla en el paso 7 no repite y paga los 6 de antes
+
+Lo importante son los toolsets, la lista cerrada de lo que puede hacer el agente. `SQLToolset` le deja solo ciertas tablas y un máximo de filas, `HookToolset` convierte en tools los métodos de un hook que tú elijas (ojo que si metes un delete lo puede usar) y `MCPToolset` se conecta a un servidor MCP, pero ahí las tools las pone el servidor así que tiene que ser de confianza
+
+Y las skills, que son un markdown con reglas de cómo hacer las cosas (por ejemplo cómo escribir un informe). No dan acceso a nada, así que van siempre junto a uno de los otros toolsets
