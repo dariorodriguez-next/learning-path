@@ -1,6 +1,6 @@
 # AI Orchestration: Fundamentals
 
-Curso gratis de Astronomer Academy de 5 módulos y casi 3 horas, ya me apunté al examen que tengo hasta el 13 de enero y de momento llevo 2 de 5 módulos
+Curso gratis de Astronomer Academy de 5 módulos y casi 3 horas, ya me apunté al examen que tengo hasta el 13 de enero y de momento llevo 3 de 5 módulos
 
 [Ruta del curso](https://academy.astronomer.io/path/ai-orchestration-fundamentals)
 
@@ -29,3 +29,15 @@ Del branching lo que me quedo es que el modelo nunca elige la siguiente tarea po
 Los retries fue lo más nuevo para mí. Reintentar una tarea de IA te cobra otra vez y te puede dar otra respuesta distinta, así que solo se reintenta lo temporal (timeouts, errores del proveedor) y una vez si devuelve JSON mal formado, pero si la confianza es baja no se reintenta porque la primera respuesta pudo ser la buena. El ejemplo lleva `retries=1`, backoff exponencial, `execution_timeout` de 3 minutos y un pool compartido para todas las tareas de IA para que no se acumulen los reintentos. También explican la clave de idempotencia (id, versión del prompt, modelo y hash de la entrada) para reutilizar el resultado en vez de pagar otra llamada, y `durable=True` en los agentes para que si falla en el paso 5 siga desde ahí
 
 Me ha gustado más que el primero porque ya baja a código de Airflow de verdad. Al final se repite todo el rato la misma idea del módulo 1, la IA interpreta y el código valida, enruta y actúa, pero aquí se ve cómo se hace en un DAG. El quiz era fácil si has visto los vídeos
+
+## Módulo 3. Using LLM in Practice
+
+Aquí ya se monta la tarea de IA con `@task.llm`. La función solo devuelve el prompt y el decorador hace la llamada, las credenciales van en una Connection y al modelo se le pasa el email limpio con lo justo. Si basta con una llamada no hace falta un agente
+
+Para elegir modelo ni el más grande ni el más barato. Apuntas cuántos emails, cuántos tokens y cuántos retries y calculas el peor caso, no la media, porque los hilos largos son los que rompen. Para clasificar sobra con uno rápido tipo Haiku
+
+El system prompt es lo fijo (etiquetas y reglas) y va en su fichero con una versión que subes a mano, y el prompt es el email de cada día
+
+Lo que más me sirvió es el tipado. Sin `output_type` lo que devuelve parece JSON pero es un string, y con un modelo de Pydantic (`Literal` para las etiquetas, confidence entre 0 y 1) si no encaja la tarea falla al momento. Ojo que eso valida la forma y no que acierte, así que la confianza se sigue mirando antes de actuar
+
+Y los ajustes, temperatura a 0 para que el mismo email dé siempre lo mismo y un timeout por llamada más pequeño que el de la tarea. Hay dos retries, `output_retries` si la respuesta no valida y los de Airflow si se cae la llamada. Si nunca valida no subes retries, arreglas el prompt
