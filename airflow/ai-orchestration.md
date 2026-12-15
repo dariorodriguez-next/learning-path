@@ -1,6 +1,6 @@
 # AI Orchestration: Fundamentals
 
-Curso gratis de Astronomer Academy de 5 módulos y casi 3 horas, ya me apunté al examen que tengo hasta el 13 de enero y de momento llevo 4 de 5 módulos
+Curso gratis de Astronomer Academy de 5 módulos y casi 3 horas, ya me apunté al examen que tengo hasta el 13 de enero y ya he terminado los 5 módulos
 
 [Ruta del curso](https://academy.astronomer.io/path/ai-orchestration-fundamentals)
 
@@ -49,3 +49,13 @@ Aquí ya pasamos de `@task.llm` a `@task.agent`. Solo hace falta un agente si el
 Lo importante son los toolsets, la lista cerrada de lo que puede hacer el agente. `SQLToolset` le deja solo ciertas tablas y un máximo de filas, `HookToolset` convierte en tools los métodos de un hook que tú elijas (ojo que si metes un delete lo puede usar) y `MCPToolset` se conecta a un servidor MCP, pero ahí las tools las pone el servidor así que tiene que ser de confianza
 
 Y las skills, que son un markdown con reglas de cómo hacer las cosas (por ejemplo cómo escribir un informe). No dan acceso a nada, así que van siempre junto a uno de los otros toolsets
+
+## Módulo 5. Evaluation
+
+El último va de revisar lo que hace la IA antes de que cuente, y hay dos jueces. Uno es otra IA, que es rápida y barata y vale para mucho volumen con poco riesgo, y el otro es una persona, para lo caro o lo que no se puede deshacer (un reembolso, un email ya enviado). Lo normal es usar los dos, la IA lo filtra todo y lo dudoso se lo sube a una persona
+
+El juez IA es otro `@task.llm` con `output_type` (aprobado y motivo) para que una tarea normal haga el if sin parsear nada. Hay que pasarle siempre el original porque si solo ve el resumen aprueba lo que suena bien aunque sea mentira
+
+Para el juez humano Airflow tiene operadores que paran el DAG y ponen botones en la web. `ApprovalOperator` es sí o no, `HITLOperator` elegir entre opciones, `HITLBranchOperator` que cada opción vaya por un camino y `HITLEntryOperator` un formulario donde escribes qué está mal y eso se le pasa a la IA para que lo rehaga
+
+Lo que más me quedo es ponerle siempre `response_timeout` y `defaults` con la opción segura, porque si no el DAG espera para siempre o falla de madrugada. Y no meter una persona en todo, solo donde equivocarse sale caro
