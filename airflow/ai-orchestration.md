@@ -1,6 +1,8 @@
 # AI Orchestration: Fundamentals
 
-Curso gratis de Astronomer Academy de 5 módulos y casi 3 horas, ya me apunté al examen que tengo hasta el 13 de enero y ya he terminado los 5 módulos
+Curso gratis de Astronomer Academy de 5 módulos y casi 3 horas. Hice el examen el 16 de diciembre y lo aprobé con 63 de 75, tardé unos 46 minutos
+
+Estuvo entretenido pero no fue tan fácil como el de DAG Authoring, hacía falta prepararlo más
 
 [Ruta del curso](https://academy.astronomer.io/path/ai-orchestration-fundamentals)
 
