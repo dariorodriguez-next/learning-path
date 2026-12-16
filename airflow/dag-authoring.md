@@ -2,6 +2,8 @@
 
 La certificación de Astronomer para escribir DAGs en Airflow 3, la aprobé el 14 de diciembre con 61 de 75 y tardé 56 minutos en las 75 preguntas
 
+El examen cuesta 150 $ pero con el cupón `iloveairflowsurvey` me salió gratis
+
 Me preparé con la [ruta de Astronomer](https://academy.astronomer.io/path/airflow-dag-authoring) aunque solo me dio tiempo a acabar Dynamic Task Mapping y empezar Dynamic DAGs
 
 ## Lo que más cae

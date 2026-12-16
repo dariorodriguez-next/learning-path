@@ -12,3 +12,7 @@ Cada curso tiene su propio markdown con el seguimiento de lo que voy haciendo (m
 
 - [Apache Airflow 3 DAG Authoring](airflow/dag-authoring.md), certificación de Astronomer. Aprobada en diciembre de 2026 con un 61/75
 - [AI Orchestration: Fundamentals](airflow/ai-orchestration.md), curso de Astronomer Academy. Aprobado en diciembre de 2026 con un 63/75
+
+## Spark
+
+- [PySpark Práctico: De cero a experto](https://www.udemy.com/course/pyspark-practico/), curso de Udemy que me paga la empresa. Lo tengo en curso

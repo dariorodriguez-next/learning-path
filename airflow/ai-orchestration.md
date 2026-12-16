@@ -1,6 +1,6 @@
 # AI Orchestration: Fundamentals
 
-Curso gratis de Astronomer Academy de 5 módulos y casi 3 horas. Hice el examen el 16 de diciembre y lo aprobé con 63 de 75, tardé unos 46 minutos
+Curso gratis de Astronomer Academy de 5 módulos y casi 3 horas. Hice el examen el 16 de diciembre y lo aprobé con 63 de 75, tardé unos 46 minutos. El examen también cuesta 150 $ y con el mismo cupón, `iloveairflowsurvey`, me salió gratis
 
 Estuvo entretenido pero no fue tan fácil como el de DAG Authoring, hacía falta prepararlo más
 
