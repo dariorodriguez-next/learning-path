@@ -54,7 +54,7 @@ Y las skills, que son un markdown con reglas de cómo hacer las cosas (por ejemp
 
 El último va de revisar lo que hace la IA antes de que cuente, y hay dos jueces. Uno es otra IA, que es rápida y barata y vale para mucho volumen con poco riesgo, y el otro es una persona, para lo caro o lo que no se puede deshacer (un reembolso, un email ya enviado). Lo normal es usar los dos, la IA lo filtra todo y lo dudoso se lo sube a una persona
 
-El juez IA es otro `@task.llm` con `output_type` (aprobado y motivo) para que una tarea normal haga el if sin parsear nada. Hay que pasarle siempre el original porque si solo ve el resumen aprueba lo que suena bien aunque sea mentira
+El juez IA es otro `@task.llm` con `output_type` (aprobado y motivo) para que una tarea normal haga el if sin parsear nada. Hay que pasarle siempre el original porque si solo ve el resumen aprueba lo que suena bien aunque sea mentira. Y mejor que sea otro modelo distinto del que escribió, porque si es el mismo se aprueba sus propios fallos
 
 Para el juez humano Airflow tiene operadores que paran el DAG y ponen botones en la web. `ApprovalOperator` es sí o no, `HITLOperator` elegir entre opciones, `HITLBranchOperator` que cada opción vaya por un camino y `HITLEntryOperator` un formulario donde escribes qué está mal y eso se le pasa a la IA para que lo rehaga
 
