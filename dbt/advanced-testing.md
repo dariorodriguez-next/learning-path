@@ -16,3 +16,16 @@ Cosas que se pueden probar
 - que las fuentes estén al día con el freshness
 
 Lo suyo es que el equipo decida qué se prueba siempre, por ejemplo `unique` y `not_null` en la clave de cada modelo. Para revisarlo usan el paquete `dbt_meta_testing` pero con Fusion no va
+
+## Módulo 2. Test Deployment
+
+`dbt build` hace el run y el test juntos siguiendo el DAG. Si un test falla no construye lo que va detrás, por eso es mejor que lanzar `dbt run` y luego `dbt test`
+
+Para no probarlo todo se usa `--select` y `--exclude`
+
+```bash
+dbt test --select orders
+dbt test --select source:*
+```
+
+Con `--store-failures` las filas que fallan se guardan en una tabla y luego las miras con un `select`. El nombre de la tabla sale en el log
