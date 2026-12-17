@@ -84,3 +84,34 @@ Las macros de un package se llaman con el nombre del package delante, `dbt_utils
 ```
 
 El `end_date` no se incluye así que salen del 1 de enero al 31 de diciembre. Con `config` se cambia la materialización solo de ese modelo, por defecto sería una vista. Los modelos que trae un package pasan a ser parte de tu proyecto, se construyen con `dbt run` y salen en el DAG y en la documentación
+
+## Módulo 4. Advanced Jinja and Macros
+
+Las macros también pueden lanzar consultas a la base de datos con `run_query` y usar lo que devuelven. El resultado viene en una tabla de agate que se maneja parecido a pandas, por ejemplo `run_query(sql).columns[0].values()`. Con `log('texto', info=True)` se saca un mensaje por la consola y con `{% do ... %}` se ejecuta algo sin imprimir nada en el SQL
+
+Las macros que no van dentro de un modelo se lanzan con `dbt run-operation nombre_macro --args '{dias: 7}'`. Así son `grant_select`, que da permisos de lectura sobre tu schema, y `clean_stale_models`, que busca en el information schema lo que lleva más de 7 días sin tocarse y lo borra. Esta tiene un `dry_run=True` por defecto que solo enseña los `drop` sin ejecutarlos. Las del curso están hechas para Snowflake, en BigQuery los permisos y el information schema van distintos
+
+`execute` es false mientras dbt lee el proyecto y true cuando ya ejecuta, así que lo que usa `run_query` se mete en un `{% if execute %}` para que no pete al parsear
+
+Con `dbt_utils.get_relations_by_prefix` sacas las tablas que empiezan por un prefijo y con un `for` las juntas con `union all`
+
+```sql
+{%- set tables = dbt_utils.get_relations_by_prefix(database=database, schema=schema, prefix=prefix) -%}
+{%- for table in tables %}
+{%- if not loop.first %} union all {% endif %}
+select * from {{ table.database }}.{{ table.schema }}.{{ table.name }}
+{%- endfor %}
+```
+
+`loop.first` es como `loop.last` pero con la primera vuelta, aquí para no poner `union all` delante de la primera tabla
+
+`generate_schema_name` es la macro que usa dbt para decidir en qué schema crea cada modelo. Por defecto si pones `schema='marketing'` en el config lo crea en `tuschema_marketing`. Si haces tu propia macro con ese nombre en `macros/` sustituye a la de dbt, lo normal es que en prod use `marketing` tal cual y en dev siga con tu schema delante para no pisarle nada a nadie
+
+```sql
+{% macro generate_schema_name(custom_schema_name, node) -%}
+    {%- if custom_schema_name is none -%} {{ target.schema }}
+    {%- elif target.name == 'prod' -%} {{ custom_schema_name | trim }}
+    {%- else -%} {{ target.schema }}_{{ custom_schema_name | trim }}
+    {%- endif -%}
+{%- endmacro %}
+```
