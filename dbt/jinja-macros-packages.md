@@ -58,3 +58,29 @@ En el curso usan `dateadd` que es de Snowflake, en BigQuery es `timestamp_sub`. 
 No hay que meter macros en todo, un modelo puede pasar de 200 líneas a 50 pero luego el que lo lee tiene que ir abriendo macros para entender qué hace. Compensan cuando la lógica se repite de verdad
 
 En el repaso escrito del curso llaman a la macro con `'payment_amount'` y falta una coma detrás de `as amount`, el código bueno es el del Exemplar
+
+## Módulo 3. Packages
+
+Un package es un proyecto de dbt de otro (de la comunidad o de alguien de la empresa) que metes en el tuyo para usar sus macros y modelos. Están en [hub.getdbt.com](https://hub.getdbt.com) aunque también se pueden coger de GitHub o de una carpeta local. Se ponen en `packages.yml` en la raíz del proyecto y se instalan con `dbt deps`, que los baja a `dbt_packages/` (esa carpeta no se sube a git)
+
+```yaml
+packages:
+  - package: dbt-labs/dbt_utils
+    version: [">=1.0.0", "<2.0.0"]
+```
+
+En el curso ponen la versión 0.7.1 que es muy antigua, hay que mirar en el hub cuál va con tu versión de dbt
+
+Las macros de un package se llaman con el nombre del package delante, `dbt_utils.date_spine(...)`. La práctica es un modelo con todos los días de 2020
+
+```sql
+{{ config(materialized='table') }}
+
+{{ dbt_utils.date_spine(
+    datepart="day",
+    start_date="cast('2020-01-01' as date)",
+    end_date="cast('2021-01-01' as date)"
+) }}
+```
+
+El `end_date` no se incluye así que salen del 1 de enero al 31 de diciembre. Con `config` se cambia la materialización solo de ese modelo, por defecto sería una vista. Los modelos que trae un package pasan a ser parte de tu proyecto, se construyen con `dbt run` y salen en el DAG y en la documentación
