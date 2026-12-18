@@ -16,3 +16,10 @@ Cada curso tiene su propio markdown con el seguimiento de lo que voy haciendo (m
 ## Spark
 
 - [PySpark Práctico: De cero a experto](https://www.udemy.com/course/pyspark-practico/), curso de Udemy que me paga la empresa. Lo tengo en curso
+
+## dbt
+
+- [Jinja, Macros, and Packages](dbt/jinja-macros-packages.md), curso gratis de dbt Learn. Lo tengo en curso
+- [Analyses and Seeds](dbt/analyses-seeds.md), curso gratis de dbt Learn
+- [Advanced Testing](dbt/advanced-testing.md), curso gratis de dbt Learn
+- [Materialization Fundamentals](dbt/materializations.md), curso gratis de dbt Learn
