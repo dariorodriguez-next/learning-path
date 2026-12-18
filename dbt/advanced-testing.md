@@ -61,3 +61,21 @@ having avg({{ column_name }}) < 1
 ```
 
 Si llamas a uno tuyo `unique` o `not_null` dbt usa el tuyo en vez del de serie. Y para desactivar un test `{{ config(enabled=false) }}` arriba del todo
+
+## Módulo 4. Tests in Packages
+
+Se instalan con `packages.yml` y `dbt deps` y en el yml se ponen con el nombre del paquete delante
+
+`dbt_utils` tiene `expression_is_true` (por ejemplo `amount >= 0`), `unique_combination_of_columns`, `not_null_where` y `cardinality_equality`
+
+`dbt_expectations` viene de great_expectations y tiene un montón. Con `expect_column_mean_to_be_between` te ahorras el test genérico del módulo 3
+
+```yaml
+- name: amount
+  data_tests:
+    - dbt_expectations.expect_column_values_to_be_between:
+        min_value: 0
+        row_condition: "order_id is not null"
+```
+
+`audit_helper` es para otra cosa, para cuando cambias un modelo y quieres ver que sigue dando lo mismo. Con `compare_relations` en un analysis comparas la versión vieja con la nueva
