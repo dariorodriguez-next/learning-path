@@ -79,3 +79,24 @@ Se instalan con `packages.yml` y `dbt deps` y en el yml se ponen con el nombre d
 ```
 
 `audit_helper` es para otra cosa, para cuando cambias un modelo y quieres ver que sigue dando lo mismo. Con `compare_relations` en un analysis comparas la versión vieja con la nueva
+
+## Módulo 5. Test Configurations
+
+Los tests también llevan config
+
+- `severity: warn` para que avise y no rompa
+- `warn_if` y `error_if` para poner umbrales, tipo `">10"`
+- `where` para probar solo algunas filas
+- `limit` para no sacar todas las filas malas
+- `store_failures` y `schema` para guardar los fallos y decir dónde
+
+```yaml
+- name: id
+  data_tests:
+    - unique:
+        config:
+          error_if: ">100"
+          warn_if: ">10"
+```
+
+Se puede poner en el yml del test, arriba de un test singular o en `dbt_project.yml` para todo el proyecto
