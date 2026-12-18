@@ -29,3 +29,35 @@ dbt test --select source:*
 ```
 
 Con `--store-failures` las filas que fallan se guardan en una tabla y luego las miras con un `select`. El nombre de la tabla sale en el log
+
+## Módulo 3. Custom Tests
+
+Test singular, un `.sql` en `tests/` para un modelo concreto. Tiene que devolver las filas que están mal
+
+```sql
+select order_id, sum(amount) as total_amount
+from {{ ref('orders') }}
+group by 1
+having not (sum(amount) >= 0)
+```
+
+Si lo quieres reutilizar lo haces genérico. Va en `tests/generic/` y se escribe como una macro pero con `{% test %}`. Siempre le llegan `model` y `column_name`, el resto de argumentos los pones tú
+
+```sql
+{% test average_dollars_spent_greater_than_one(model, column_name, group_by_column) %}
+select {{ group_by_column }}, avg({{ column_name }}) as average_amount
+from {{ model }}
+group by 1
+having avg({{ column_name }}) < 1
+{% endtest %}
+```
+
+```yaml
+- name: amount
+  data_tests:
+    - average_dollars_spent_greater_than_one:
+        arguments:
+          group_by_column: customer_id
+```
+
+Si llamas a uno tuyo `unique` o `not_null` dbt usa el tuyo en vez del de serie. Y para desactivar un test `{{ config(enabled=false) }}` arriba del todo
