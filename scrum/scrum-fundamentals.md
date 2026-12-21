@@ -55,3 +55,7 @@ El libro lo divide en 5 fases con 19 procesos, que es lo más pesado de memoriza
 El backlog es la lista de todo lo que falta por hacer ordenada por importancia, arriba lo que ya está claro para meter en el próximo sprint y abajo las épicas que todavía hay que partir. La lleva el Product Owner y va cambiando todo el rato. Luego está la lista del sprint, que es solo lo que el equipo se compromete a sacar ese sprint y eso no se toca hasta que acabe
 
 Leyéndolo parece mucha reunión pero pensándolo con lo que hacemos en el curro tiene sentido, sobre todo tener la lista ordenada para no hacer cosas que luego no sirven
+
+## El examen
+
+Ojo que el examen usa los tiempos de la edición anterior del libro, donde el sprint es de 1 a 6 semanas, así que si estudias por la nueva te pueden liar. Cayeron sobre todo preguntas de los principios y muchas de cuál NO es
