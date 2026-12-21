@@ -23,3 +23,7 @@ Cada curso tiene su propio markdown con el seguimiento de lo que voy haciendo (m
 - [Analyses and Seeds](dbt/analyses-seeds.md), curso gratis de dbt Learn
 - [Advanced Testing](dbt/advanced-testing.md), curso gratis de dbt Learn
 - [Materialization Fundamentals](dbt/materializations.md), curso gratis de dbt Learn
+
+## Scrum
+
+- [Scrum Fundamentals Certified](scrum/scrum-fundamentals.md), certificación de SCRUMstudy. Lo tengo en curso
