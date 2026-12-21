@@ -31,3 +31,21 @@ Los principios son 6
 Lo que más me costó fue la colaboración porque tiene tres partes que hay que saberse tal cual, conciencia (saber en qué anda cada uno), articulación (repartir el trabajo y juntarlo) y apropiación (adaptar las herramientas al equipo)
 
 Los aspectos son 5, organización (los roles), justificación del negocio (que el proyecto compense), calidad, cambio y riesgo. Lo más importante es que los cambios se aceptan pero nunca en mitad de un sprint, se apuntan y van para el siguiente
+
+## Épicas, historias y tareas
+
+Una historia de usuario es algo que quiere el usuario, escrito como (como cliente quiero ver mis pedidos para saber cuándo llegan). Tiene que ser pequeña, que se pueda estimar y que se pueda probar
+
+Una épica es una historia demasiado grande para un sprint, por ejemplo (quiero gestionar mis pedidos), y se parte en varias historias. Y cada historia se parte en tareas, que es el trabajo concreto. O sea épica, historia y tarea, de más grande a más pequeño
+
+En el curro sería algo así, montar el pipeline de ventas en dbt es la épica, tener una tabla de ventas por día para el dashboard es una historia y escribir el modelo o añadirle los tests son tareas
+
+## Tiempos y reuniones
+
+El sprint dura de 1 a 4 semanas. Cada día hay una reunión de 15 minutos (Daily) donde cada uno dice qué hizo, qué va a hacer y si algo le bloquea
+
+Al empezar el sprint se planifica qué historias entran, al final se enseña lo hecho y el Product Owner lo acepta o no (revisión), y después se habla de cómo hemos trabajado para mejorar (retrospectiva)
+
+## Fases
+
+El libro lo divide en 5 fases con 19 procesos, que es lo más pesado de memorizar. Resumido, al inicio se define qué se quiere hacer y se monta el equipo y la lista de trabajo, luego se escriben y estiman las historias, se hace el trabajo, se revisa el sprint y al final se entrega
