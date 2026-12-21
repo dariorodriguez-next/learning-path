@@ -27,3 +27,4 @@ Cada curso tiene su propio markdown con el seguimiento de lo que voy haciendo (m
 ## Scrum
 
 - [Scrum Fundamentals Certified](scrum/scrum-fundamentals.md), certificación de SCRUMstudy. Aprobada en diciembre de 2026
+- [Scrum for Ops and DevOps Fundamentals Certified](scrum/scrum-ops-devops.md), certificación de SCRUMstudy. Aprobada en diciembre de 2026
