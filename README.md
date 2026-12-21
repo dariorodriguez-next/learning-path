@@ -26,4 +26,4 @@ Cada curso tiene su propio markdown con el seguimiento de lo que voy haciendo (m
 
 ## Scrum
 
-- [Scrum Fundamentals Certified](scrum/scrum-fundamentals.md), certificación de SCRUMstudy. Lo tengo en curso
+- [Scrum Fundamentals Certified](scrum/scrum-fundamentals.md), certificación de SCRUMstudy. Aprobada en diciembre de 2026

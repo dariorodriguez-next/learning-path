@@ -49,3 +49,9 @@ Al empezar el sprint se planifica qué historias entran, al final se enseña lo 
 ## Fases
 
 El libro lo divide en 5 fases con 19 procesos, que es lo más pesado de memorizar. Resumido, al inicio se define qué se quiere hacer y se monta el equipo y la lista de trabajo, luego se escriben y estiman las historias, se hace el trabajo, se revisa el sprint y al final se entrega
+
+## En el día a día
+
+El backlog es la lista de todo lo que falta por hacer ordenada por importancia, arriba lo que ya está claro para meter en el próximo sprint y abajo las épicas que todavía hay que partir. La lleva el Product Owner y va cambiando todo el rato. Luego está la lista del sprint, que es solo lo que el equipo se compromete a sacar ese sprint y eso no se toca hasta que acabe
+
+Leyéndolo parece mucha reunión pero pensándolo con lo que hacemos en el curro tiene sentido, sobre todo tener la lista ordenada para no hacer cosas que luego no sirven
